@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgendaPro</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Sistema de agendamento</p>
+          <h1>AgendaPro</h1>
+          <p class="hero-copy">
+            Controle horarios, clientes e servicos de uma barbearia em um painel rapido de usar.
+          </p>
+        </div>
+
+        <div class="today-card">
+          <span>Agenda</span>
+          <strong id="selected-day-label">Hoje</strong>
+        </div>
+      </section>
+
+      <section class="summary-grid" aria-label="Resumo dos agendamentos">
+        <article class="summary-card">
+          <span>Agendamentos</span>
+          <strong id="total-appointments">0</strong>
+        </article>
+        <article class="summary-card">
+          <span>Receita prevista</span>
+          <strong id="expected-revenue">R$ 0,00</strong>
+        </article>
+        <article class="summary-card">
+          <span>Concluidos</span>
+          <strong id="completed-count">0</strong>
+        </article>
+        <article class="summary-card">
+          <span>Horarios livres</span>
+          <strong id="free-slots">0</strong>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <aside class="side-column">
+          <form class="panel appointment-form" id="appointment-form">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Novo horario</p>
+                <h2 id="form-title">Criar agendamento</h2>
+              </div>
+            </div>
+
+            <label>
+              Cliente
+              <input id="client-name" type="text" placeholder="Ex: Lucas Almeida" required />
+            </label>
+
+            <label>
+              Telefone
+              <input id="client-phone" type="tel" placeholder="Ex: (11) 99999-9999" required />
+            </label>
+
+            <div class="form-row">
+              <label>
+                Servico
+                <select id="service" required>
+                  <option value="Corte">Corte - R$ 45</option>
+                  <option value="Barba">Barba - R$ 30</option>
+                  <option value="Corte + barba">Corte + barba - R$ 70</option>
+                  <option value="Sobrancelha">Sobrancelha - R$ 20</option>
+                </select>
+              </label>
+
+              <label>
+                Status
+                <select id="status" required>
+                  <option value="confirmed">Confirmado</option>
+                  <option value="completed">Concluido</option>
+                  <option value="canceled">Cancelado</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="form-row">
+              <label>
+                Data
+                <input id="date" type="date" required />
+              </label>
+
+              <label>
+                Horario
+                <input id="time" type="time" min="09:00" max="18:00" required />
+              </label>
+            </div>
+
+            <label>
+              Observacoes
+              <textarea id="notes" rows="3" placeholder="Preferencias, atrasos, detalhes do atendimento..."></textarea>
+            </label>
+
+            <div class="form-actions">
+              <button id="submit-button" type="submit">Agendar</button>
+              <button class="ghost-button hidden" id="cancel-edit" type="button">Cancelar</button>
+            </div>
+
+            <p class="form-message" id="form-message" role="status"></p>
+          </form>
+
+          <section class="panel services-panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Tabela</p>
+                <h2>Servicos</h2>
+              </div>
+            </div>
+            <div class="service-list" id="service-list"></div>
+          </section>
+        </aside>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Painel</p>
+              <h2>Agendamentos</h2>
+            </div>
+            <button class="ghost-button" id="clear-appointments" type="button">Limpar</button>
+          </div>
+
+          <div class="filters" aria-label="Filtros de agendamentos">
+            <label>
+              Buscar
+              <input id="search-filter" type="search" placeholder="Cliente ou servico" />
+            </label>
+
+            <label>
+              Data
+              <input id="date-filter" type="date" />
+            </label>
+
+            <label>
+              Status
+              <select id="status-filter">
+                <option value="all">Todos</option>
+                <option value="confirmed">Confirmados</option>
+                <option value="completed">Concluidos</option>
+                <option value="canceled">Cancelados</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="schedule-board" id="schedule-board" aria-label="Grade de horarios"></div>
+
+          <div class="appointment-list" id="appointment-list"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
